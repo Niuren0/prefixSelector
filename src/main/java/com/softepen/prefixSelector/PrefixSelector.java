@@ -49,11 +49,6 @@ public final class PrefixSelector extends JavaPlugin {
         setupLuckPerms();
     }
 
-    @Override
-    public void onDisable() {
-        // Plugin shutdown logic
-    }
-
     private void setupCommands() {
         commandManager.registerCommand(new PrefixCommand());
         commandManager.registerMessage(MessageKey.INVALID_ARGUMENT, (sender, invalidArgumentContext) ->
@@ -103,9 +98,9 @@ public final class PrefixSelector extends JavaPlugin {
         Plugin lp = Bukkit.getPluginManager().getPlugin("LuckPerms");
         if (lp != null && lp.isEnabled()) {
             luckperms = LuckPermsProvider.get();
-            getLogger().info("sPvP LuckPerms expansion enabled.");
         } else {
-            getLogger().warning("LuckPerms plugin not found or not enabled. Expansion disabled.");
+            getPluginLoader().disablePlugin(this);
+            throw new RuntimeException("LuckPerms plugin not found or not enabled!");
         }
     }
 }
