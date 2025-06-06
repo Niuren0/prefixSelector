@@ -1,0 +1,21 @@
+name: prefixSelector
+version: '1.0-SNAPSHOT'
+main: com.softepen.prefixSelector.PrefixSelector
+api-version: '1.20'
+authors: [ Niuren_ ]
+description: Luckperms group prefix selector
+website: softepen.com
+depend: ["LuckPerms"]
+
+commands:
+  prefix:
+    description: Opens the prefix selection menu
+    usage: /prefix
+
+permissions:
+  prefixselector.command.prefix:
+    description: Permission to open the prefix selection menu
+    default: true
+  prefixselector.command.reload:
+    description: Permission to reload the plugin configuration
+    default: op
